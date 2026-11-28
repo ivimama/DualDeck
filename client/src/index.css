@@ -1,0 +1,55 @@
+/*
+  Редът на слоевете е важен: Tailwind utilities са СЛЕД mui,
+  затова className="..." от Tailwind винаги печели над стиловете на MUI.
+  (MUI се слага в слоя "mui" чрез <StyledEngineProvider enableCssLayer> в App.tsx)
+*/
+@layer theme, base, mui, components, utilities;
+@import 'tailwindcss';
+
+/* Собствени дизайн токени → генерират класове като bg-ink, text-deck-a, font-display */
+@theme {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Unbounded', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ink: #0b0b10;
+  --color-panel: #14141c;
+  --color-panel-2: #1b1b26;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-deck-a: #ff3d8b;
+  --color-deck-b: #22d3ee;
+
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink font-sans text-zinc-100 antialiased;
+    /* лек фонов „шум“ от две светлини – розова и циан */
+    background-image:
+      radial-gradient(60rem 30rem at 0% -10%, rgb(255 61 139 / 0.10), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, rgb(34 211 238 / 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+/* Винил плоча – ползва се в hero секцията и на 404 страницата */
+@layer components {
+  .vinyl {
+    @apply relative aspect-square rounded-full;
+    background:
+      radial-gradient(circle, var(--vinyl-label, #ff3d8b) 0 17%, #0b0b10 17.5% 19%, transparent 19.5%),
+      repeating-radial-gradient(circle, #16161f 0 2px, #0e0e14 2px 4px);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.06),
+      0 30px 80px -20px var(--vinyl-glow, rgb(255 61 139 / 0.45));
+  }
+  .vinyl::after {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    background: conic-gradient(from 30deg, transparent 0 20%, rgb(255 255 255 / 0.07) 25%, transparent 30% 70%, rgb(255 255 255 / 0.05) 75%, transparent 80%);
+  }
+}
